@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "awwwards-motion": {
+      "commit": "7813819b603ddacfe0a90d599341069576a8d997",
+      "computedHash": "224dce6b019d7a7c7053fd812e34c776fd3940a2f56dfc6fc82e4f6b2376fb88",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "adamperlis/awwwards-motion",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "4216d6b1d942f86182a098b63badabaff4019138",
+      "computedHash": "15cf2d33fb76c6778f85707788206038de0a85d522e0469fd215100c5390c454",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "motion-ref": {
+      "commit": "55cb00f9b80da3ed904d21c6f4a61a25d54da597",
+      "computedHash": "da61d28718f7bed61f3624f709e8717219e8fdfa0086b7a774259fa86017d0c2",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "joepUI/motion-ref-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.ssr
+.wrangler
+*.log
+.env*
+.dev.vars*
+# Third-party design skills. Reinstall from skills-lock.json.
+.claude/skills
+.claude/settings.local.json

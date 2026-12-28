@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>One Light: a stay from late afternoon to firelight</title>
+    <meta name="description" content="A pool, an open fire and plenty of ground around them." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F5F0E5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" type="image/webp" href="/media/stills/afternoon-wide.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" type="image/webp" href="/media/stills/afternoon-tall.webp" media="(max-aspect-ratio: 1/1)" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2" />
+    <style>html,body{background:#F5F0E5}</style>
+    <script>
+      // Decide before first paint: the film (3D) or the still version. ?still forces the still version for review.
+      (function (d) {
+        var gl = false
+        try { gl = !!document.createElement('canvas').getContext('webgl2') } catch (e) {}
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+        var save = navigator.connection && navigator.connection.saveData
+        d.dataset.mode = !gl || calm || save || /[?&]still\b/.test(location.search) ? 'still' : 'film'
+        try {
+          if (sessionStorage.getItem('arrived') || scrollY > 4 || location.hash) d.dataset.arrived = ''
+          sessionStorage.setItem('arrived', '1')
+        } catch (e) {}
+      })(document.documentElement)
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
