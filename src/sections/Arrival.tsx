@@ -18,7 +18,7 @@ export function Arrival({ film }: { film: boolean }) {
   return (
     <section id="arrival" ref={ref} tabIndex={-1} data-still-tone="ink" data-land="0.14" className="scene scene-arrival" aria-labelledby="arrival-title">
       <div className="hold">
-        <Still name="arrival" alt="A house seen from the road, with a wide empty driveway and open ground in front of it." />
+        <Still name="arrival" />
         <h2 id="arrival-title" className="display display-arrival">
           <span className="arrival-sky lit swept">{arrival.title[0]}</span>{' '}
           <span className="arrival-ground swept">{arrival.title[1]} <em>{arrival.title[2]}</em></span>

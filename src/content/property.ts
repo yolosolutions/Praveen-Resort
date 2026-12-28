@@ -28,16 +28,19 @@ export const parking: Fact[] = [
 ]
 
 /**
- * Each topic waits for the client's written confirmation. Until then the page names the subject and
- * says what guests will be told, without claiming that anything is in place.
+ * Each topic waits for the client's written confirmation. Until then the page only says what is being
+ * asked. It must not suggest that any of this is in place. Once `value` is set it replaces `topic`.
  * Do not publish camera positions, patrol times or gate procedures here, even once confirmed.
  */
 export const security: (Fact & { topic: string })[] = [
-  { label: 'CCTV', topic: 'What is covered, and what stays private.', value: null, ask: 'Is there CCTV? In which kinds of shared area, in general terms? Confirm private areas are excluded.' },
-  { label: 'Security staff', topic: 'Who is on site, and when.', value: null, ask: 'Are there security staff? During which hours?' },
-  { label: 'Coming and going', topic: 'How guests and visitors are let in.', value: null, ask: 'Is access to the property controlled? How, in general terms?' },
-  { label: 'Police and local authorities', topic: 'Who to call for help, at any hour.', value: null, ask: 'What exactly is arranged with local authorities, and may it be mentioned? Do not imply police are based on site.' },
+  { label: 'CCTV', topic: 'Whether it is used here, and what it covers.', value: null, ask: 'Is there CCTV? In which kinds of shared area, in general terms? Confirm private areas are excluded.' },
+  { label: 'Security staff', topic: 'Whether anyone is on site, and when.', value: null, ask: 'Are there security staff? During which hours?' },
+  { label: 'Coming and going', topic: 'Whether access is controlled, and how.', value: null, ask: 'Is access to the property controlled? How, in general terms?' },
+  { label: 'Police and local authorities', topic: 'What is arranged with them, if anything.', value: null, ask: 'What exactly is arranged with local authorities, and may it be mentioned? Do not imply police are based on site.' },
 ]
+
+/** True only when every security topic has been confirmed. The approved security headline waits for this. */
+export const securityConfirmed = () => security.every((s) => s.value !== null)
 
 /** Named in the client's brief. Details are still open. */
 export const facilities: Fact[] = [

@@ -17,9 +17,9 @@
 .display-arrival { font-size: clamp(3.4rem, min(10vw, 16svh), 12rem); line-height: 0.9; letter-spacing: -0.028em; }
 .display-arrival > span { position: absolute; z-index: 3; left: var(--gutter); white-space: nowrap; }
 .arrival-sky { top: clamp(84px, 12svh, 128px); color: var(--color-charcoal); }
-.arrival-ground { bottom: clamp(82px, 12svh, 118px); text-shadow: 0 4px 40px rgb(25 20 12 / 0.4); }
+.arrival-ground { bottom: clamp(82px, 12svh, 118px); text-shadow: 0 1px 5px rgb(25 20 12 / 0.45), 0 3px 26px rgb(25 20 12 / 0.6); }
 .swept { padding: 0.12em 0.2em 0.12em 0; margin-bottom: -0.12em; mask-image: linear-gradient(98deg, #000 calc(var(--sweep, 1) * 145% - 45%), transparent calc(var(--sweep, 1) * 145%)); }
-.arrival-facts { position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(88px, 13svh, 126px); width: min(43vw, 640px); display: grid; gap: 20px; color: var(--color-white); text-shadow: 0 1px 14px rgb(16 14 10 / 0.5); }
+.arrival-facts { position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(88px, 13svh, 126px); width: min(43vw, 640px); display: grid; gap: 20px; color: var(--color-white); text-shadow: 0 0 3px rgb(16 14 10 / 0.75), 0 1px 14px rgb(16 14 10 / 0.75); }
 .facts-row { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 14px 38px; font-size: 0.9375rem; }
 .facts-row > div { display: block; padding: 0; border: 0; }
 .facts-row dd { color: var(--color-white); }
@@ -28,7 +28,7 @@
 .scene-night { height: var(--night-len); margin-top: 60svh; }
 .night-words { position: absolute; z-index: 3; inset: clamp(84px, 11.5svh, 124px) var(--gutter) clamp(84px, 12.5svh, 126px); display: grid; grid-template-rows: auto auto 1fr; gap: 18px; color: var(--color-white); }
 .display-night { font-size: clamp(3.2rem, min(7.4vw, 13svh), 7.8rem); line-height: 0.94; letter-spacing: -0.024em; }
-.night-lead { max-width: 27em; }
+.lead.night-lead { max-width: 33em; }
 .lamps { align-self: end; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 52px); }
 .lamps li { position: relative; padding-top: 24px; }
 .lamps li::before { content: ''; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--color-mango); box-shadow: 0 2px 16px 3px rgb(245 184 46 / 0.5); transition: opacity 700ms linear, background-color 700ms linear; }
@@ -148,10 +148,10 @@ html[data-tone^='page'] .marker { opacity: 0; visibility: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .display.display-page { font-size: clamp(3.4rem, 16vw, 8rem); }
   .display-arrival { font-size: clamp(3.4rem, 18.6vw, 10rem); }
-  .arrival-ground { bottom: 206px; }
-  .arrival-facts { left: var(--gutter); width: auto; bottom: 88px; gap: 14px; }
+  .arrival-ground { bottom: 218px; }
+  .arrival-facts { left: var(--gutter); width: auto; bottom: 100px; gap: 14px; }
   .facts-row { gap: 10px 22px; font-size: 0.875rem; line-height: 1.4; }
-  .night-words { inset: 84px var(--gutter) 88px; gap: 14px; }
+  .night-words { inset: 84px var(--gutter) 102px; gap: 14px; }
   .display-night { font-size: clamp(3.2rem, 15.5vw, 8rem); }
   .display-night > * { display: block; }
   /* Names stay; only the lamp being reached explains itself. */
@@ -182,14 +182,14 @@ html[data-tone^='page'] .marker { opacity: 0; visibility: hidden; }
   .small-print { grid-column: 1; }
   .form-end { grid-template-columns: 1fr; justify-items: start; }
 }
-@media (max-width: 520px) { .fields { grid-template-columns: 1fr; } .form-end .btn { width: 100%; justify-self: stretch; } .facts > div { grid-template-columns: 7em 1fr; } .facts.facts-row { grid-template-columns: 1fr; gap: 3px; } .facts-row > div { display: grid; grid-template-columns: 8.5em 1fr; } .arrival-ground { bottom: 194px; } .arrival-facts { bottom: 80px; gap: 10px; } }
+@media (max-width: 520px) { .fields { grid-template-columns: 1fr; } .form-end .btn { width: 100%; justify-self: stretch; } .facts > div { grid-template-columns: 7em 1fr; } .facts.facts-row { grid-template-columns: 1fr; gap: 3px; } .facts-row > div { display: grid; grid-template-columns: 8.5em 1fr; } .arrival-ground { bottom: 208px; } .arrival-facts { bottom: 94px; gap: 10px; } }
 
 /* Short, wide screens: phones on their side ------------------------- */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .display-arrival { font-size: 17svh; }
   .arrival-sky { top: 56px; } .arrival-ground { bottom: 62px; } .arrival-facts { bottom: 62px; gap: 6px; width: 58vw; }
   .facts-row { font-size: 0.8125rem; gap: 6px 20px; } .arrival-facts .lead { font-size: 0.9375rem; }
-  .night-words { inset: 54px var(--gutter) 58px; gap: 6px; } .display-night { font-size: 13svh; } .night-lead { font-size: 0.875rem; line-height: 1.4; }
+  .night-words { inset: 54px var(--gutter) 58px; gap: 6px; } .display-night { font-size: 13svh; } .lead.night-lead { font-size: 0.8125rem; line-height: 1.4; max-width: 44em; }
   .lamps { gap: 18px; } .lamps li { padding-top: 14px; } .lamps h3 { font-size: 1.0625rem; margin-bottom: 3px; } .lamp-more { font-size: 0.75rem; line-height: 1.35; gap: 2px; }
   .menu li a { font-size: 9.6svh; } .menu ul { columns: 2; }
 }

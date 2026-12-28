@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { film } from '../content/film'
 import type { Tier } from '../motion/tier'
 
 export type Plate = { photo: THREE.Texture; mask: THREE.Texture }
@@ -16,12 +17,12 @@ async function texture(gl: THREE.WebGLRenderer, url: string, colour: boolean) {
 }
 
 const DIR = '/media/plates/'
-export async function loadPlate(gl: THREE.WebGLRenderer, name: 'property' | 'arrival' | 'water' | 'hearth', tier: Tier): Promise<Plate> {
-  const big = tier !== 'light'
+export async function loadPlate(gl: THREE.WebGLRenderer, scene: keyof typeof film, tier: Tier): Promise<Plate> {
+  const big = tier !== 'light', { photo: picture, mask: lights } = film[scene]
   const [photo, mask] = await Promise.all([
-    texture(gl, `${DIR}${name}-${big ? 2560 : 1440}.webp`, true),
-    texture(gl, `${DIR}${name}-mask-${big ? 2048 : 1200}.webp`, false),
+    texture(gl, `${DIR}${picture}-${big ? 2560 : 1440}.webp`, true),
+    texture(gl, `${DIR}${lights}-${big ? 2048 : 1200}.webp`, false),
   ])
   return { photo, mask }
 }
-export const loadFlame = (gl: THREE.WebGLRenderer) => texture(gl, `${DIR}flame.webp`, true)
+export const loadFlame = (gl: THREE.WebGLRenderer) => texture(gl, `${DIR}${film.hearth.flame}.webp`, true)

@@ -11,6 +11,7 @@ export function Footer() {
         <p>Legal name: {property.legalName ?? <span className="pending">To be confirmed</span>}</p>
         <p>Privacy notice: <span className="pending">Needed before enquiries open</span></p>
         <p>{footer.photographs}</p>
+        <p>{footer.times}</p>
       </div>
     </footer>
   )

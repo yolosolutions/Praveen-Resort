@@ -1,9 +1,19 @@
 # Stage 3: completion report
 
 **Date:** 28 December 2026
-**Status:** approved on 28 December 2026 and published at https://praveen-resort.yolosolutions01-6a6.workers.dev
+**Status:** approved, committed and live.
 
-To see it: `npm run build`, then `npm run preview`, then open http://localhost:5181. Add `?still` for the reduced-motion version.
+| Verified on 28 December 2026 | |
+|---|---|
+| Public address | https://praveen-resort.yolosolutions01-6a6.workers.dev served Stage 3. It has since been updated to Stage 3.1 |
+| Version | Commit `853c9e4`, on GitHub `main`. All 80 public files matched a fresh build exactly |
+| History | First published at 14:48 as `5182484`, then again at 14:54 to correct a caching rule |
+
+An earlier message said Stage 3 was not deployed. That was true when it was written, before approval.
+
+> **Corrected by the Stage 3.1 audit.** Three statements in this report were wrong or incomplete, and are marked below. The fixes were published with Stage 3.1. See [STAGE_3_1_AUDIT.md](STAGE_3_1_AUDIT.md).
+
+To see it locally: `npm run build`, then `npm run preview`, then open http://localhost:5181. Add `?still` for the reduced-motion version.
 
 ## 1. Sections completed
 
@@ -69,12 +79,12 @@ Passes, including type checking. It also prints the 19 facts still waiting for t
 ## 7. Behaviour, accessibility and reduced motion
 
 - **Behaviour:** 47 of 47 checks passed. Ten repeat Stage 2 checks: sun dragging, keyboard slider, "See the evening", rewinding, lost graphics and similar. The rest cover navigation, menu, lamps, viewer, form and fallbacks.
-- **Form:** an incomplete form shows five explained problems. A complete one says "Not sent", no confirmation appears, nothing leaves the browser, and the details stay in place.
-- **Fallbacks:** without WebGL, after losing graphics, or if a film photograph fails, the still version appears. A missing gallery picture keeps its space and description. Without JavaScript, all headings, facts and pictures are present.
+- **Form:** an incomplete form shows five explained problems. A complete one says "Not sent", no confirmation appears, nothing leaves the browser, and the details stay in place. **Correction:** this holds only once the page's script is running. Pressing Send earlier, or without JavaScript, puts the details in the web address. Fixed in Stage 3.1.
+- **Fallbacks:** without WebGL, after losing graphics, or if a film photograph fails, the still version appears. A missing gallery picture keeps its space and description. Without JavaScript, all headings and facts are present. **Correction:** they were not readable, because the page showed white text on ivory without its scenes. Fixed in Stage 3.1.
 - **Reduced motion:** complete still page at all three widths, with no 3D code downloaded.
 - **Automated audit (axe, WCAG 2.2 AA):** no problems in the gallery, information, enquiry, error state or still version. On the film scenes it flags contrast, because it cannot see the canvas behind the words. Those were measured from pixels instead.
 - **Keyboard:** Tab reaches every visible control in reading order.
-- **Contrast, measured at 21 points per size:** typical contrast passes, with these exceptions:
+- **Contrast, measured at 21 points per size:** typical contrast passes, with the exceptions below. **Correction:** the changes between scenes were not measured and had more failures. All were fixed in Stage 3.1.
   - Pool, 768 and 1440 px: parts of "changes." cross bright reflections (typically 5.8 to 1 or better, but 1.6 at worst). Carried over from Stage 2.
   - Arrival, 1440 px: menu links over the hills are typically 4.9 to 1, but 3.2 in places.
   - Pool, 375 px: the "Fire" label on the clock line measures about 4.2 to 1 as the water moves. The target is 4.5.
@@ -105,7 +115,7 @@ Same laptop, integrated Intel graphics.
 
 ## 9. Placeholders
 
-**Photographs.** Every picture is a stand-in and shows another house. The gallery and the campfire say so in words, and each gallery picture is labelled. All are by Cesar Cid on Unsplash, under the Unsplash License, and were colour-graded. A house number view was avoided, and small signs were removed.
+**Photographs.** Every picture is a stand-in and shows another house. The gallery and the campfire say so in words, and each gallery picture is labelled. (Stage 3.1 adds a label to every other scene.) All are by Cesar Cid on Unsplash, under the Unsplash License, and were colour-graded. A house number view was avoided, and small signs were removed.
 
 New photo IDs: `1707190205486-292ebd9188de` (arrival), `1707190205814-212295c43de5` (garden), `1707190205535-7fb29e4f233b` (terrace), `1707190205189-7ae0bb8530fa` (chairs and pool water), `1707190203085-2e9b9de1513a` (driveway from above), `1707190205033-0767916ca3ca` (entrance at night). The planting and flames are crops of the Stage 2 photographs.
 
@@ -134,7 +144,7 @@ The exact question for each is in `src/content/property.ts`. The times on the cl
 **Open**
 
 - The enquiry form is not connected. It needs a receiving service, checks on the server, spam protection and a privacy notice.
-- The headline "The night is looked after" and all security wording need the client's written approval.
+- The headline "The night is looked after" and all security wording need the client's written approval. Stage 3.1 replaces them with neutral wording until then.
 - Search engines are still told not to list the site. Remove that at launch, in both `index.html` and `public/_headers`.
 - Light masks and camera framing are fitted to the stand-in photographs, and must be redone for the real ones.
 - Sideways phones hide the hero's supporting sentence.

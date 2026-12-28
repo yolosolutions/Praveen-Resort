@@ -4,6 +4,8 @@ export const WATER = COMMON + /* glsl */ `
 uniform sampler2D uPhoto, uMask, uText;
 uniform vec4 uView;
 uniform float uHorizon, uEdge, uLens, uOver, uDepth, uWarm, uHasText, uTextShift;
+uniform vec3 uCoping; // top of the stone lip, and the clean run it is borrowed from
+uniform vec2 uPorch;
 uniform vec3 uRipple[6]; // x, y in screen units, age in seconds
 
 /** The house and sky above the pool's far edge. */
@@ -11,8 +13,8 @@ vec3 shore(vec2 s){
   vec2 p = uView.xy + s * uView.zw;
   vec2 q = p;
   // One continuous stone lip along the water, borrowed from the coping in the photograph.
-  float lip = smoothstep(.7175, .7190, p.y);
-  if (lip > .5) { float u = abs(fract(p.x * 2.1) * 2. - 1.); q.x = mix(.405, .625, u); }
+  float lip = smoothstep(uCoping.x, uCoping.x + .0015, p.y);
+  if (lip > .5) { float u = abs(fract(p.x * 2.1) * 2. - 1.); q.x = mix(uCoping.y, uCoping.z, u); }
   q = clamp(q, .002, .998);
   vec3 m = textureLod(uMask, q, 0.).rgb;
   if (p.y < .004) m = vec3(1., 0., 0.);
@@ -23,7 +25,8 @@ vec3 shore(vec2 s){
   float d = length((p - uSun) * vec2(1.5, 1.));
   col += sunCol() * (lum * .85 * exp(-d * 3.2) + .16 * exp(-d * 5.));
   col += m.g * vec3(1., .50, .15) * (.05 + .42 * smoothstep(.38, .58, uT)) * (.35 + lum * 2.2);
-  col *= mix(1., .40, smoothstep(.44, .66, p.y)); // the porch is the darkest part, and the words stand in front of it
+  col *= mix(1., .40, smoothstep(uPorch.x, uPorch.y, p.y)); // the porch is the darkest part, and the words stand in front of it
+  col *= 1. - .55 * lip * step(.5, 1. - m.r);      // the lip sits in the same shade, so the headline's feet stay clear
   return mix(col, sky(p, uHorizon, cloud), m.r);
 }
 
@@ -51,16 +54,16 @@ vec3 surface(vec2 s){
   float face = clamp(.10 + d * .80 - n.y * .22, 0., 1.);
   vec3 body = mix(vec3(.012,.075,.080), vec3(.030,.170,.165), d) * (ambient() * .55 + .25);
   vec3 col = mix(refl * .93, body + refl * .20, face * .78);
-  if (uHasText > .5) {
+  if (uHasText > .01) {
     vec2 t = vec2(s.x + n.x * amp * .30, uEdge - (s.y - uEdge) * .96 - n.y * amp * .20 + uTextShift);
     float a = textureLod(uText, vec2(t.x, 1. - t.y), 0.).a;
-    col = mix(col, vec3(1.25, 1.12, .92), a * .72 * (1. - smoothstep(.0, .85, d)));
+    col = mix(col, vec3(1.25, 1.12, .92), a * .72 * uHasText * smoothstep(.02, .10, d) * (1. - smoothstep(.0, .85, d)));
   }
   float sx = (uSun.x - uView.x) / uView.z;
   float lane = exp(-pow((s.x - sx + n.x * .02) / (.028 + d * .17), 2.));
   float spark = smoothstep(.10, .85, n.y * .62 + .42 + noise(w * 5. + uTime) * .34);
   col += sunCol() * lane * spark * (1.7 - d * .7);
-  return col * mix(1., .30, smoothstep(.42, 1., d));
+  return col * mix(1., .22, smoothstep(.42, .97, d));
 }
 
 float web(vec2 p){
@@ -89,7 +92,7 @@ vec3 below(vec2 s, float lens){
   float f = s.y - .70;
   if (f > 0.) { float z = 1. / (f + .09); vec2 fp = vec2((s.x - .5) * uAspect * z * .62, z * .9);
     col += mix(vec3(.20,.62,.56), vec3(.80,.30,.07), uWarm) * (web(fp) * .52 + .07) * smoothstep(0., .16, f) * (.4 + .6 * exp(-abs(s.x - sx) * 1.6)); }
-  return col * (1. - .28 * dep) * mix(.08, 1., smoothstep(.02, .27, s.y));
+  return col * (1. - .28 * dep) * mix(.05, 1., smoothstep(.02, .28, s.y));
 }
 
 void main(){

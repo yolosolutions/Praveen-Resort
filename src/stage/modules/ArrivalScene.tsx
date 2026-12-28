@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { film } from '../../content/film'
 import { smooth, stay } from '../../motion/stay'
 import type { Plate } from '../plates'
 import { LIVING_PHOTO } from '../shaders/livingPhoto'
@@ -15,12 +16,13 @@ export function ArrivalScene({ plate, nextReady, onReady }: { plate: Plate; next
       const u = uniforms, v = arrivalView(a, stay), j = stay.toWater
       u.uT.value = stay.time
       u.uView.value.set(...v)
-      u.uHorizon.value = 0.42
+      u.uHorizon.value = film.arrival.landmarks.horizon
       // The sun is over your left shoulder here, just out of frame.
       u.uSun.value.set(v[0] - 0.1 * v[2], v[1] + 0.12 * v[3])
-      u.uExpose.value = 0.6
+      u.uExpose.value = film.arrival.landmarks.exposure
       u.uShade.value = (a < 1 ? 1.15 : 0.9) * smooth(0.3, 0.7, stay.arrival)
       u.uDapple.value = 0.5
+      u.uHaze.value = 0.72 * smooth(0.3, 0.7, stay.arrival)
       u.uShift.value.set(stay.px * 0.005, stay.py * 0.0025)
       u.uSide.value = stay.toArrival < 1 ? -1 : 0
       u.uSweep.value = stay.toArrival

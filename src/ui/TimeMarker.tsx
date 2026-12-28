@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { filmIsStandIn, standInNote } from '../content/film'
 import { moments } from '../content/stay'
 import { onFrame, scrollToId } from '../motion/clock'
 import { clamp, clockLabel, lerp, SCENES, stay } from '../motion/stay'
@@ -32,6 +33,8 @@ export function TimeMarker() {
     })
   }, [])
   return (
+    <>
+    {filmIsStandIn && <aside className="stand-in-note film-note" aria-label="About the photographs">{standInNote}</aside>}
     <nav className="marker" aria-label="Moments of the stay">
       <span ref={clock} className="marker-clock" aria-hidden="true">4:40 pm</span>
       <div className="marker-line">
@@ -42,5 +45,6 @@ export function TimeMarker() {
         ))}
       </div>
     </nav>
+    </>
   )
 }

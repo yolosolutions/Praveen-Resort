@@ -7,16 +7,18 @@ import { COMMON } from './common'
 export const LIVING_PHOTO = COMMON + /* glsl */ `
 uniform sampler2D uPhoto, uMask, uFlame;
 uniform vec4 uView;
-uniform float uHorizon, uLamps, uPool, uFire, uLevel, uSpark, uBeat, uAlpha, uGlint, uShade, uHasFlame, uHush, uExpose, uFloor, uSweep, uSide, uDapple;
+uniform float uHorizon, uLamps, uPool, uFire, uLevel, uSpark, uBeat, uAlpha, uGlint, uShade, uHasFlame, uHush, uExpose, uFloor, uSweep, uSide, uDapple, uHaze;
+uniform vec4 uFlameBox;
+uniform vec3 uBurner; // height, start and slope of the burner inside that box
 uniform vec4 uLit;   // four stretches of lamps, left to right
 uniform vec3 uCuts;  // where they meet
 uniform vec2 uShift, uPit, uSeed;
 
 vec3 flames(vec2 p, out float body){
-  vec2 f = (p - vec2(.45, .5788)) / vec2(.1643, .2465);
+  vec2 f = (p - uFlameBox.xy) / uFlameBox.zw;
   body = 0.;
   if (uHasFlame < .5 || uFire < .01 || f.x < 0. || f.x > 1. || f.y > 1.) return vec3(0.);
-  float base = .82 - (f.x - .139) * .349;     // the pit runs diagonally through the photograph
+  float base = uBurner.x - (f.x - uBurner.y) * uBurner.z;     // the pit runs diagonally through the photograph
   float h = base - f.y;
   float lift = smoothstep(.0, .42, h);
   float k = max(uLevel, .02);
@@ -110,6 +112,7 @@ void main(){
   float vig = smoothstep(1.35, .35, length((s - vec2(.5, .55)) * vec2(1.05, 1.)));
   col *= mix(1., vig, .25 + .5 * smoothstep(.7, 1., uT));
 
+  col = mix(col, skyMid() * .92, uHaze * (1. - m.r) * smoothstep(.20, .05, s.y)); // distance thins the hills behind the menu
   col += vec3(.0074, .0079, .0065) * uFloor;   // night never falls below the brand's charcoal
 
   // Something passes close by, as it does from a car window, and the next place is on the other side of its shadow.
@@ -117,8 +120,9 @@ void main(){
   if (uSide != 0.) {
     vec2 w = s * vec2(uAspect, 1.);
     float q = s.x * .80 + s.y * .34 - mix(-.70, 1.84, uSweep) + (noise(w * 1.7 + uTime * .06) - .5) * .16;
-    col *= 1. - .93 * (uSide > 0. ? smoothstep(.62, .02, q) : smoothstep(-.62, -.02, q));
-    if (uSide > 0.) al *= smoothstep(-.03, .03, q);
+    float bar = smoothstep(.07, .30, s.y);       // it stays thin along the top, where the menu is
+    col *= 1. - mix(.30, .93, bar) * (uSide > 0. ? smoothstep(.62, .02, q) : smoothstep(-.62, -.02, q));
+    if (uSide > 0.) { float soft = mix(.16, .03, bar); al *= smoothstep(-soft, soft, q); };
   }
   gl_FragColor = vec4(film(col, s), al);
   #include <colorspace_fragment>

@@ -29,9 +29,16 @@ export const closing = {
   note: 'Prototype. The photographs are stand-ins and do not show the actual property.',
 }
 
+/** `confirmed` is the approved wording. It makes a claim, so it appears only once every security topic is confirmed. */
 export const night = {
-  title: ['The night is', 'looked after.'] as const,
-  lead: 'No place can promise perfect safety. What we can do is tell you plainly what is arranged.',
+  confirmed: {
+    title: ['The night is', 'looked after.'] as const,
+    lead: 'No place can promise perfect safety. What we can do is tell you plainly what is arranged.',
+  },
+  pending: {
+    title: ['And after', 'dark?'] as const,
+    lead: 'No place can promise perfect safety. These are the arrangements still being confirmed with the property.',
+  },
 }
 
 export const gallery = {
@@ -50,7 +57,8 @@ export const enquiry = {
 }
 
 export const footer = {
-  photographs: 'Stand-in photographs by Cesar Cid, via Unsplash.',
+  photographs: 'Stand-in photographs by Cesar Cid, via Unsplash. They do not show the property.',
+  times: 'The clock in the film tells a story. Its times are not opening hours.',
 }
 
 /** Shown along the clock at the foot of the film. */

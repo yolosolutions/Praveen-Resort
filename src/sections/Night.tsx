@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { security } from '../content/property'
+import { security, securityConfirmed } from '../content/property'
 import { night } from '../content/stay'
 import { onFrame } from '../motion/clock'
 import { stay } from '../motion/stay'
@@ -10,6 +10,7 @@ import { Still } from '../ui/Still'
 
 /** Lamps come on one at a time and stay on. By the end, all of the house is lit. */
 export function Night({ film }: { film: boolean }) {
+  const words = securityConfirmed() ? night.confirmed : night.pending
   const ref = useRef<HTMLElement>(null), list = useRef<HTMLOListElement>(null)
   useScene(ref, 'night', film, (tl, q) => {
     tl.fromTo(q('.night-words'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, 0)
@@ -31,15 +32,15 @@ export function Night({ film }: { film: boolean }) {
   return (
     <section id="night" ref={ref} tabIndex={-1} data-still-tone="paper" data-land="0.78" className="scene scene-night" aria-labelledby="night-title">
       <div className="hold">
-        <Still name="security" alt="The same house late at night, every lamp on." />
+        <Still name="security" />
         <div className="night-words">
-          <h2 id="night-title" className="display display-night"><span>{night.title[0]}</span> <em>{night.title[1]}</em></h2>
-          <p className="lead night-lead">{night.lead}</p>
+          <h2 id="night-title" className="display display-night"><span>{words.title[0]}</span> <em>{words.title[1]}</em></h2>
+          <p className="lead night-lead">{words.lead}</p>
           <ol ref={list} className="lamps">
             {security.map((s) => (
               <li key={s.label}>
                 <h3>{s.label}</h3>
-                <div className="lamp-more"><p>{s.topic}</p><p><FactValue fact={s} /></p></div>
+                <div className="lamp-more">{s.value === null && <p>{s.topic}</p>}<p><FactValue fact={s} /></p></div>
               </li>
             ))}
           </ol>

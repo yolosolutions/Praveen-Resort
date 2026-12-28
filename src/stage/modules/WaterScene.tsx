@@ -1,12 +1,15 @@
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
+import { film } from '../../content/film'
 import { onFrame } from '../../motion/clock'
 import { lerp, smooth, stay } from '../../motion/stay'
 import type { Plate } from '../plates'
 import { WATER } from '../shaders/water'
 import { waterEdge, waterView } from '../view'
 import { lightUniforms, Screen } from './Screen'
+
+const place = film.water.landmarks
 
 /** Draws the headline exactly where the page has it, so the water can reflect it. */
 function useHeadlineTexture() {
@@ -47,7 +50,7 @@ export function WaterScene({ plate, nextReady, onReady }: { plate: Plate; nextRe
   const uniforms = useMemo(() => ({
     ...lightUniforms(),
     uPhoto: { value: plate.photo }, uMask: { value: plate.mask }, uText: { value: text }, uHasText: { value: 1 },
-    uView: { value: new THREE.Vector4() }, uHorizon: { value: 0.46 }, uEdge: { value: 0.6 }, uLens: { value: 1.2 }, uOver: { value: 1 },
+    uView: { value: new THREE.Vector4() }, uHorizon: { value: place.horizon }, uCoping: { value: new THREE.Vector3(place.coping.top, place.coping.from, place.coping.to) }, uPorch: { value: new THREE.Vector2(...place.porch) }, uEdge: { value: 0.6 }, uLens: { value: 1.2 }, uOver: { value: 1 },
     uDepth: { value: 0 }, uWarm: { value: 0 }, uTextShift: { value: 0 },
     uRipple: { value: Array.from({ length: 6 }, () => new THREE.Vector3(0, 0, 9)) },
   }), [plate, text])
@@ -83,7 +86,7 @@ export function WaterScene({ plate, nextReady, onReady }: { plate: Plate; nextRe
       u.uLens.value = nextReady && stay.toFire > 0 ? lerp(-0.12, 1.14, smooth(0.08, 0.95, stay.toFire)) : lerp(1.12, -0.12, down)
       u.uOver.value = stay.toFire > 0 && nextReady ? 0 : 1
       u.uWarm.value = smooth(0.66, 1, p)
-      u.uHasText.value = 1 - smooth(0.24, 0.36, p)
+      u.uHasText.value = smooth(0, 0.05, p) * (1 - smooth(0.24, 0.36, p))
       u.uTextShift.value = p * 0.08
       u.uGlare.value = 0.95 * Math.pow(1 - smooth(0.6, 1, stay.toWater), 2)
       return true

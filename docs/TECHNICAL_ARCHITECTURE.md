@@ -317,6 +317,7 @@ No packages were added. Lenis now loads on demand, and only for visitors using a
 src/content/stay.ts        words, menu and the moments on the clock line
 src/content/property.ts    facts. `value: null` shows a marked placeholder
 src/content/gallery.ts     photographs, captions and their place on the spread
+src/content/film.ts        film photographs: picture, light mask, landmarks, framing, descriptions (Stage 3.1)
 src/enquiry/enquiry.ts     the fields, the checks, and submitEnquiry()
 src/enquiry/EnquiryForm.tsx
 src/motion/stay.ts         SCENES: the held scenes and the joins between them
@@ -340,5 +341,5 @@ public/media/gallery/      gallery photographs in up to three widths
 |---|---|
 | Confirm a fact | Set `value` in `content/property.ts`. The build lists every fact still open |
 | Replace a gallery picture | Export the widths, edit its entry in `content/gallery.ts`, set `standIn: false` |
-| Replace a film photograph | New picture and light mask in `public/media/plates`, then check the framing in `stage/view.ts` and recapture the still pictures |
-| Connect enquiries | Replace the body of `submitEnquiry()` and set `connected = true`. "Sent" and "failed" are already designed. The server must check everything again, limit repeat sending, and a privacy notice must exist first |
+| Replace a film photograph | New picture and light mask in `public/media/plates`, then set its file, mask, landmarks and framing in `content/film.ts` and recapture the still pictures. No component changes |
+| Connect enquiries | Replace the body of `submitEnquiry()` and set `connected = true`. Keep `method="dialog"` on the form, which stops the browser from putting guest details in the web address. "Sent" and "failed" are already designed. The server must check everything again, limit repeat sending, and a privacy notice must exist first |

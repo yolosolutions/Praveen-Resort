@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type FormEvent } from 'react'
 import { visiting } from '../content/property'
 import { Button } from '../ui/Button'
-import { blank, check, connected, dayAfter, isoDay, readiness, submitEnquiry, type Enquiry, type Outcome, type Problems } from './enquiry'
+import { blank, check, connected, dayAfter, early, isoDay, readiness, submitEnquiry, type Enquiry, type Outcome, type Problems } from './enquiry'
 
 type FieldProps = { name: keyof Enquiry; label: string; hint?: string; problem?: string; className?: string }
 
@@ -38,7 +38,10 @@ export function EnquiryForm() {
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
-  useEffect(() => setToday(isoDay(new Date())), [])
+  useEffect(() => {
+    setToday(isoDay(new Date()))
+    setValues((v) => ({ ...v, ...early }))
+  }, [])
 
   const problems: Problems = tried ? check(values, today) : {}
   const bind = (name: keyof Enquiry) => ({
@@ -68,8 +71,10 @@ export function EnquiryForm() {
     requestAnimationFrame(() => result.current?.focus())
   }
 
+  // method="dialog" outside a dialog does nothing. Without it, pressing Send before the script has loaded would
+  // make the browser put the guest's name and number in the web address.
   return (
-    <form ref={form} className="enquiry-form" noValidate onSubmit={send} aria-describedby={connected ? undefined : 'form-status'}>
+    <form ref={form} className="enquiry-form" method="dialog" noValidate onSubmit={send} aria-describedby={connected ? undefined : 'form-status'}>
       <div className="form-sun" aria-hidden="true"><span style={{ left: `${readiness(values, today) * 100}%` }} /></div>
       {!connected && <p id="form-status" className="form-status">This form is not connected yet. You can fill it in, but nothing will be sent.</p>}
       <div className="fields">

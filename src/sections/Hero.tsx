@@ -7,14 +7,14 @@ import { Still } from '../ui/Still'
 import { SunHandle } from '../ui/SunHandle'
 
 const HOURS = [
-  { id: 'afternoon', label: 'Afternoon', alt: 'A low modern house and its pool in warm late-afternoon light.' },
-  { id: 'dusk', label: 'Dusk', alt: 'The same house at dusk with its windows lit.' },
-  { id: 'night', label: 'Night', alt: 'The same house at night, the pool glowing and a small fire burning.' },
-]
+  { id: 'afternoon', label: 'Afternoon' },
+  { id: 'dusk', label: 'Dusk' },
+  { id: 'night', label: 'Night' },
+] as const
 
 export function Hero({ film }: { film: boolean }) {
   const ref = useRef<HTMLElement>(null)
-  const [hour, setHour] = useState(HOURS[0])
+  const [hour, setHour] = useState<(typeof HOURS)[number]>(HOURS[0])
   const tone = hour.id === 'afternoon' ? 'ink' : 'paper'
   useEffect(() => { if (!film && scrollY < innerHeight / 2) document.documentElement.dataset.tone = tone }, [film, tone])
   useScene(ref, 'hero', film, (tl, q) => {
@@ -25,7 +25,7 @@ export function Hero({ film }: { film: boolean }) {
   return (
     <section id="afternoon" ref={ref} tabIndex={-1} data-still-tone={tone} className="scene scene-hero" aria-labelledby="hero-title">
       <div className="hold">
-        <Still key={hour.id} name={hour.id} alt={hour.alt} eager />
+        <Still key={hour.id} name={hour.id} eager />
         <SunHandle />
         <div className="hero-copy">
           <h1 id="hero-title" className="display display-hero lit arrive">

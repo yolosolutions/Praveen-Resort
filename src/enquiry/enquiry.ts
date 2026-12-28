@@ -28,6 +28,14 @@ export async function submitEnquiry(_enquiry: Enquiry): Promise<Outcome> {
 
 export const blank: Enquiry = { name: '', phone: '', email: '', arrive: '', leave: '', guests: '', message: '' }
 
+/** Whatever was typed before the page's script was ready. Kept in memory only, so the form can pick it up. */
+export const early: Partial<Enquiry> = {}
+export function rememberEarlyAnswers(root: HTMLElement) {
+  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.enquiry-form [name]').forEach((f) => {
+    if (f.value) early[f.name as keyof Enquiry] = f.value
+  })
+}
+
 export type Problems = Partial<Record<keyof Enquiry, string>>
 
 /** Local calendar date as yyyy-mm-dd, which is what date fields use. */

@@ -45,7 +45,7 @@ vec3 sky(vec2 p, float horizon, float cloud){
 vec3 film(vec3 c, vec2 s){
   // The frame's edges fall off a little, which is also where the small type sits.
   c *= 1. - .70 * smoothstep(.83, .95, s.y) * (1. - uGlare);
-  c *= 1. - .58 * smoothstep(.18, .03, s.y) * smoothstep(.5, .64, uT);
+  c *= 1. - .68 * smoothstep(.18, .03, s.y) * smoothstep(.5, .64, uT);
   c = c * (1. + uGlare * vec3(4.6, 2.6, 2.1)) + vec3(2.5,1.55,.62) * uGlare * uGlare * 1.5; // highlights burn out first, like an eye caught by a reflection
   c = 1. - exp(-c * 1.32);
   float g = hash(s * 917. + fract(uTime) * 61.) - .5;

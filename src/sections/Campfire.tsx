@@ -29,8 +29,8 @@ export function Campfire({ film }: { film: boolean }) {
   return (
     <section id="fire" ref={ref} tabIndex={-1} data-still-tone="paper" className="scene scene-fire" data-land="0.62" aria-labelledby="fire-title">
       <div className="hold">
-        <Still name="ember" className="still-first" alt="Dusk by the pool. Chairs are drawn up around a stone fire pit, not yet lit." />
-        <Still name="fire" alt="Night. The fire is burning and lights the stone and the chairs around it." />
+        <Still name="ember" className="still-first" />
+        <Still name="fire" />
         <div className="fire-words">
           <div className="fire-copy">
           <h2 id="fire-title" className="display display-fire fire-title">

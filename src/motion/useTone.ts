@@ -19,7 +19,7 @@ export function useTone(film: boolean) {
     const off = film ? onFrame(() => {
       const s = stay
       show(s.night > 0.955 ? page
-        : s.toWater > 0.28 && s.toWater < 0.88 ? 'glare'
+        : s.toWater > 0.41 && s.toWater < 0.81 ? 'glare'
         : (s.toArrival < 1 ? s.time < 0.44 : s.water < 0.47) ? 'ink' : 'paper')
     }) : () => {}
     return () => { off(); line.disconnect() }
