@@ -1,6 +1,8 @@
 # Creative Direction
 
 > **Stage 2 update (28 December 2026):** Concept B, One Light, is approved. The hero, pool and sunset-to-campfire scenes are built. Where the build differs from this document, [PROTOTYPE_STAGE_2.md](PROTOTYPE_STAGE_2.md) is correct.
+>
+> **Stage 3 update (28 December 2026):** the full page is built and approved. The brief changed three things here: security follows the campfire, the gallery is Warm Ivory rather than white, and the enquiry is charcoal rather than mango. See section 15. Results and open items are in [STAGE_3_COMPLETION.md](STAGE_3_COMPLETION.md).
 
 **Project:** Premium hospitality website, first phase of a larger Property Management System
 **Stage:** 1 of N. Direction only. No code has been written and nothing has been installed.
@@ -461,3 +463,30 @@ Nothing below is assumed. Each stays as a placeholder until confirmed in writing
 5. **Languages:** English only, or others too?
 
 **Suggested Stage 2, if Concept B is approved:** a working prototype of three moments only: the hero, the pool, and the sunset turning into the campfire. That proves the hardest and most persuasive part before the full page is built.
+
+---
+
+## 15. Stage 3: the page as built
+
+One continuous evening, then an ivory pause, then the practical part of the night.
+
+| Order | Section | Light | Headline |
+|---|---|---|---|
+| 1 | Hero | Afternoon, 4:40 pm | The day ends *slowly* here. |
+| 2 | Arrival and parking | Afternoon, 5:10 pm | Come in. There's *room*. |
+| 3 | Swimming pool | Golden hour, 5:45 pm | Stay in until the sky *changes*. |
+| 4 | Campfire | Sunset to night, 7:00 pm | Then someone lights the *fire*. |
+| 5 | Security | Deep night on charcoal, to 11:30 pm | The night is *looked after*. |
+| 6 | Gallery | Warm Ivory | Take your *time*. |
+| 7 | Property information | Charcoal | Good to *know*. |
+| 8 | Enquiry | Charcoal, one mango action | Which evening is *yours*? |
+
+**Decisions**
+
+- The separate property introduction was left out, as the Stage 3 brief goes straight from hero to arrival.
+- The page no longer returns to morning. The gallery is ivory because one lamp has grown until its light is the page, not because the sun has risen.
+- Mango stays a light or an action: the sun, the fire, the lamps, the sun above the form, and the primary button.
+- One colour was added: Ember `#FFA27F`, only for form problems on charcoal.
+- The gallery shows only outdoor subjects that match the confirmed facilities. Room, kitchen and bathroom photographs were available and deliberately not used, because rooms have not been confirmed.
+
+**How unknown facts look.** The label stays, and the value reads "To be confirmed" with a dashed underline. Security topics say what guests *will be told*, never that something is in place.

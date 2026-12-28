@@ -1,5 +1,7 @@
 # Stage 2: the One Light prototype
 
+> A record of Stage 2 as it was approved for extension. The page has since grown: see [STAGE_3_COMPLETION.md](STAGE_3_COMPLETION.md).
+
 Three connected scenes: the hero, the pool, and sunset to campfire. Nothing else on the landing page has been started.
 
 ## Run it

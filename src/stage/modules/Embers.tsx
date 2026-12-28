@@ -33,13 +33,13 @@ export function Embers({ count }: { count: number }) {
   }, [gl, camera, points])
   useFrame(({ clock }) => {
     const level = fireLevel(stay.fire)
-    points.visible = compiled.current && level > 0.01 && stay.toFire >= 1
+    points.visible = compiled.current && level > 0.01 && stay.toFire >= 1 && stay.toNight < 1
     if (!points.visible) return
     const a = size.width / size.height, u = points.material.uniforms
-    const [x, y] = toScreen(fireView(a, stay), PIT[0], PIT[1] - 0.02)
+    const [x, y] = toScreen(fireView(a, stay, 0.4), PIT[0], PIT[1] - 0.02)
     u.uTime.value = clock.elapsedTime
-    u.uRise.value = smooth(0.72, 1, stay.fire)
-    u.uLevel.value = smooth(0.36, 0.46, stay.fire)
+    u.uRise.value = smooth(0.72, 1, stay.fire) + smooth(0, 0.6, stay.toNight) * 0.7
+    u.uLevel.value = smooth(0.36, 0.46, stay.fire) * (1 - smooth(0.5, 0.96, stay.toNight))
     u.uAspect.value = a
     u.uDpr.value = gl.getPixelRatio()
     u.uPit.value.set(x * 2 - 1, 1 - y * 2)

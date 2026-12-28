@@ -1,6 +1,8 @@
 # Technical Architecture
 
 > **Stage 2 update (28 December 2026):** Concept B, One Light, is approved. The hero, pool and sunset-to-campfire scenes are built. Where the build differs from this document, [PROTOTYPE_STAGE_2.md](PROTOTYPE_STAGE_2.md) is correct.
+>
+> **Stage 3 update (28 December 2026):** the full page is built and approved. The structure as built is in section 13. Results and open items are in [STAGE_3_COMPLETION.md](STAGE_3_COMPLETION.md).
 
 **Stage:** 1. Recommendations only. Nothing has been installed or initialised.
 **Assumes:** Concept B, One Light. Differences for A and C are in section 10.
@@ -304,3 +306,39 @@ Each stage ends with your approval.
 | **4. Real content** | Client photographs, confirmed facts, enquiry connection |
 | **5. Quality** | Device testing, accessibility, performance, search and social previews |
 | **6. Launch** | Hosting, analytics, handover |
+
+---
+
+## 13. Stage 3: structure as built
+
+No packages were added. Lenis now loads on demand, and only for visitors using a mouse.
+
+```
+src/content/stay.ts        words, menu and the moments on the clock line
+src/content/property.ts    facts. `value: null` shows a marked placeholder
+src/content/gallery.ts     photographs, captions and their place on the spread
+src/enquiry/enquiry.ts     the fields, the checks, and submitEnquiry()
+src/enquiry/EnquiryForm.tsx
+src/motion/stay.ts         SCENES: the held scenes and the joins between them
+src/motion/lamps.ts        when each night lamp comes on, for both picture and words
+src/motion/useTone.ts      tells the bar what is behind it
+src/stage/modules/ArrivalScene.tsx
+src/stage/modules/PropertyScene.tsx   now draws the hero and the late night
+src/sections/              Arrival, Night, Gallery, Information, Enquire, Footer (new)
+src/ui/                    FactValue, Photo, Viewer (new); Nav has a menu
+src/styles/page.css        styles for everything new
+public/media/gallery/      gallery photographs in up to three widths
+```
+
+**Adding a held scene:** add it to `SCENES`, give its section a `.hold`, and set its length in CSS. Scroll measurement follows by itself.
+
+**Memory and power.** Security reuses the hero photograph, so it adds no download. The canvas stops drawing once the gallery covers it.
+
+### To do this later
+
+| Task | Where |
+|---|---|
+| Confirm a fact | Set `value` in `content/property.ts`. The build lists every fact still open |
+| Replace a gallery picture | Export the widths, edit its entry in `content/gallery.ts`, set `standIn: false` |
+| Replace a film photograph | New picture and light mask in `public/media/plates`, then check the framing in `stage/view.ts` and recapture the still pictures |
+| Connect enquiries | Replace the body of `submitEnquiry()` and set `connected = true`. "Sent" and "failed" are already designed. The server must check everything again, limit repeat sending, and a privacy notice must exist first |

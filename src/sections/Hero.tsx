@@ -12,20 +12,18 @@ const HOURS = [
   { id: 'night', label: 'Night', alt: 'The same house at night, the pool glowing and a small fire burning.' },
 ]
 
-export function Hero({ film, onEnquire }: { film: boolean; onEnquire: () => void }) {
+export function Hero({ film }: { film: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const [hour, setHour] = useState(HOURS[0])
-  useEffect(() => {
-    if (!film && hour.id !== 'afternoon') document.documentElement.dataset.tone = 'paper'
-    else if (!film) delete document.documentElement.dataset.tone
-  }, [film, hour])
+  const tone = hour.id === 'afternoon' ? 'ink' : 'paper'
+  useEffect(() => { if (!film && scrollY < innerHeight / 2) document.documentElement.dataset.tone = tone }, [film, tone])
   useScene(ref, 'hero', film, (tl, q) => {
     tl.fromTo(q('.lit'), { '--dim': 0 }, { '--dim': 1, duration: 0.4 }, 0.55)
     tl.to(q('.scroll-cue'), { opacity: 0, duration: 0.12 }, 0.02)
     tl.to(q('.actions'), { autoAlpha: 0, duration: 0.3 }, 0.55)
   })
   return (
-    <section id="afternoon" ref={ref} className="scene scene-hero" aria-labelledby="hero-title">
+    <section id="afternoon" ref={ref} tabIndex={-1} data-still-tone={tone} className="scene scene-hero" aria-labelledby="hero-title">
       <div className="hold">
         <Still key={hour.id} name={hour.id} alt={hour.alt} eager />
         <SunHandle />
@@ -37,7 +35,7 @@ export function Hero({ film, onEnquire }: { film: boolean; onEnquire: () => void
           <div className="hero-side">
             <p className="lead lit">{hero.lead}</p>
             <div className="actions">
-              <Button onClick={onEnquire}>{hero.enquire}</Button>
+              <Button onClick={() => scrollToId('enquiry')}>{hero.enquire}</Button>
               <Button kind="quiet" onClick={() => scrollToId('fire')}>{hero.evening}</Button>
             </div>
             <fieldset className="hours still-only">

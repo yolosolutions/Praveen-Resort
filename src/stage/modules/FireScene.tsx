@@ -18,7 +18,7 @@ export function FireScene({ plate, flame, onReady }: { plate: Plate; flame: THRE
   const uniforms = useMemo(() => livingUniforms(plate, flame), [plate, flame])
   return (
     <Screen onReady={onReady} fragment={LIVING_PHOTO} uniforms={uniforms} order={1} update={(u, a) => {
-      if (stay.toFire <= 0) return false
+      if (stay.toFire <= 0 || stay.toNight >= 0.6) return false
       const p = stay.fire
       const sink = clamp(p / 0.2)
       u.uT.value = stay.time

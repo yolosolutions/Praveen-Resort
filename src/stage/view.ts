@@ -26,8 +26,8 @@ export const toScreen = (v: View, x: number, y: number): [number, number] => [(x
 /* Hero ------------------------------------------------------------------ */
 export const heroBase = (a: number) => (isTall(a) ? frame(a, { cover: 0.66, x: 0.6, bottom: 0.985 }) : frame(a, { cover: 1, x: 0.5, bottom: lerp(0.94, 0.73, clamp((a - 1.6) / 0.8)) })) // wider screens tilt up to keep the sky
 export function heroView(a: number, s: Stay): View {
-  const push = lerp(1, 1.045, s.hero) + smooth(0, 1, s.toWater) * 1.5
-  return zoom(heroBase(a), push, 0.6, lerp(0.5, 0.66, smooth(0, 0.8, s.toWater)))
+  const push = lerp(1, 1.045, s.hero) + smooth(0, 1, s.toArrival) * 0.16
+  return zoom(heroBase(a), push, 0.6, 0.5)
 }
 /** The sun's path across the hero, as screen fractions. It is fixed to the photograph, so every screen shape sees the same sky, then kept within reach. */
 export function heroSun(a: number, t: number): [number, number] {
@@ -36,6 +36,16 @@ export function heroSun(a: number, t: number): [number, number] {
   const ref = heroBase(isTall(a) ? 0.5625 : 1.6)
   const [x, y] = toScreen(heroBase(a), ref[0] + lerp(ax, bx, k) * ref[2], ref[1] + lerp(ay, by, k * k * 0.55 + k * 0.45) * ref[3])
   return [Math.min(0.86, Math.max(0.14, x)), Math.max(lerp(0.14, 0.25, clamp((a - 1.7) / 0.4)), y)]
+}
+
+/* Arrival --------------------------------------------------------------- */
+/** Looks up at the house under open sky, then tilts down to the open ground, then drives in. */
+export function arrivalView(a: number, s: Stay): View {
+  const tall = isTall(a), wide = clamp((a - 1.6) / 0.8)
+  const tilt = smooth(0.22, 0.72, s.arrival)
+  const bottom = tall ? lerp(0.94, 1.285, tilt) : lerp(lerp(0.87, 0.62, wide), lerp(1.045, 1.01, wide), tilt)
+  const base = frame(a, { cover: tall ? 0.6 : 1, x: tall ? 0.54 : 0.5, bottom })
+  return zoom(base, lerp(1, 1.09, s.arrival) + smooth(0, 1, s.toWater) * 1.5, 0.535, 0.62)
 }
 
 /* Water ----------------------------------------------------------------- */
@@ -53,7 +63,20 @@ export const waterEdge = (a: number, s: Stay) => (isTall(a) ? 0.6 : 0.62) - s.wa
 
 /* Fire ------------------------------------------------------------------ */
 export const PIT = [0.532, 0.728] as const
-export function fireView(a: number, s: Stay): View {
+export function fireView(a: number, s: Stay, rise = 1): View {
   const base = isTall(a) ? frame(a, { cover: 0.76, x: 0.525, bottom: 0.985 }) : frame(a, { cover: 1, x: 0.5, bottom: 0.955 })
-  return zoom(base, lerp(1, 1.13, smooth(0.1, 0.95, s.fire)), PIT[0], PIT[1])
+  const v = zoom(base, lerp(1, 1.13, smooth(0.1, 0.95, s.fire)), PIT[0], PIT[1])
+  v[1] -= rise * smooth(0, 0.56, s.toNight) * (v[3] + 0.06) // follow the embers up until only sky is left
+  return v
 }
+
+/* Night ----------------------------------------------------------------- */
+/** The hero's house again, hours later. The camera comes down to it out of the same dark sky. */
+export function nightView(a: number, s: Stay): View {
+  const tall = isTall(a), wide = clamp((a - 1.6) / 0.8)
+  const v = zoom(frame(a, { cover: tall ? 0.62 : 1, x: tall ? 0.6 : 0.5, bottom: tall ? 1.31 : lerp(0.975, 0.8, wide) }), lerp(1, 1.05, s.night), 0.55, 0.45)
+  v[1] -= (1 - smooth(0.44, 1, s.toNight)) * (v[3] + 0.06)
+  return v
+}
+/** Where one lamp's stretch of the house ends and the next begins, left to right. */
+export const nightCuts = (a: number): [number, number, number] => (isTall(a) ? [0.4, 0.5, 0.72] : [0.235, 0.43, 0.74])

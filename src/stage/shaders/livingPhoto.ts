@@ -7,7 +7,9 @@ import { COMMON } from './common'
 export const LIVING_PHOTO = COMMON + /* glsl */ `
 uniform sampler2D uPhoto, uMask, uFlame;
 uniform vec4 uView;
-uniform float uHorizon, uLamps, uPool, uFire, uLevel, uSpark, uBeat, uAlpha, uGlint, uShade, uHasFlame, uHush;
+uniform float uHorizon, uLamps, uPool, uFire, uLevel, uSpark, uBeat, uAlpha, uGlint, uShade, uHasFlame, uHush, uExpose, uFloor, uSweep, uSide, uDapple;
+uniform vec4 uLit;   // four stretches of lamps, left to right
+uniform vec3 uCuts;  // where they meet
 uniform vec2 uShift, uPit, uSeed;
 
 vec3 flames(vec2 p, out float body){
@@ -43,16 +45,21 @@ void main(){
   vec2 g = p - uShift * (.25 + near);
   vec3 m = textureLod(uMask, clamp(g, .002, .998), 0.).rgb;
   if (g.y < .004) m = vec3(1., 0., 0.);
-  vec3 ph = textureLod(uPhoto, clamp(g, .002, .998), 0.).rgb;
+  vec2 gp = clamp(g, .002, .998);
+  if (g.y > .998) gp.y = 1.996 - g.y;         // open ground carries on past the edge of the photograph
+  vec3 ph = textureLod(uPhoto, clamp(gp, .002, .998), 0.).rgb;
 
   float cloud = smoothstep(.10, .62, ph.r) * m.r * smoothstep(.0, .22, g.y);
   vec3 air = sky(p, uHorizon, cloud);
 
+  ph *= uExpose * (1. - uFloor * .92 * smoothstep(1.02, 1.16, g.y)); // at night the borrowed ground fades to nothing
   float lum = dot(ph, vec3(.2126, .7152, .0722));
   float day = smoothstep(.62, .1, uT);
   ph = mix(ph, vec3(lum) * vec3(.74,.76,.78), m.g * day * .72);   // rooms look dim from outside while the sun is up
   ph *= 1. - .8 * smoothstep(.02, .4, m.r) * smoothstep(.6, .9, uT); // no daylight left in the gaps between leaves
-  ph *= 1. - uHush * m.g;
+  vec3 cut = smoothstep(uCuts - .012, uCuts + .012, vec3(g.x));
+  float lit = dot(uLit, vec4(1. - cut.x, cut.x * (1. - cut.y), cut.y * (1. - cut.z), cut.z));
+  ph *= 1. - uHush * m.g * mix(1.9, 1., lit);
   vec3 neutral = mix(ph, ph * vec3(1.18, 1.0, .76), .85);
   vec3 col = neutral * ambient();
   vec3 sc = sunCol();
@@ -63,9 +70,15 @@ void main(){
 
   col = mix(col, col * vec3(.42, .40, .42), uShade * smoothstep(.62, .98, s.y + (.45 - s.x) * (uAspect < 1. ? 0. : .42))); // tree shade, where the words sit
 
+  if (uDapple > 0.) {                          // a tree somewhere behind you, its shade drawn out along the ground
+    vec2 d = vec2(g.x * 3.4 + g.y * 5.2, g.y * 13.) + vec2(uTime * .035, sin(uTime * .21) * .10);
+    float leaf = smoothstep(.40, .62, noise(d) * .62 + noise(d * 2.7 + 5.) * .38);
+    col *= 1. - uDapple * leaf * smoothstep(.70, .80, g.y) * (1. - m.r);
+  }
+
   // Lamps: the photograph's own light, turned up as the day goes down.
   vec3 lamp = ph * vec3(1.55, 1.02, .52);
-  col += lamp * m.g * uLamps;
+  col += lamp * m.g * uLamps * lit;
 
   // Pool: reflects the sky by day, glows from within by night.
   vec3 pool = mix(vec3(lum), ph, .62) * vec3(.62, .92, .90);
@@ -97,6 +110,16 @@ void main(){
   float vig = smoothstep(1.35, .35, length((s - vec2(.5, .55)) * vec2(1.05, 1.)));
   col *= mix(1., vig, .25 + .5 * smoothstep(.7, 1., uT));
 
-  gl_FragColor = vec4(film(col, s), uAlpha);
+  col += vec3(.0074, .0079, .0065) * uFloor;   // night never falls below the brand's charcoal
+
+  // Something passes close by, as it does from a car window, and the next place is on the other side of its shadow.
+  float al = uAlpha;
+  if (uSide != 0.) {
+    vec2 w = s * vec2(uAspect, 1.);
+    float q = s.x * .80 + s.y * .34 - mix(-.70, 1.84, uSweep) + (noise(w * 1.7 + uTime * .06) - .5) * .16;
+    col *= 1. - .93 * (uSide > 0. ? smoothstep(.62, .02, q) : smoothstep(-.62, -.02, q));
+    if (uSide > 0.) al *= smoothstep(-.03, .03, q);
+  }
+  gl_FragColor = vec4(film(col, s), al);
   #include <colorspace_fragment>
 }`

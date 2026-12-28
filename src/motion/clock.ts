@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-import { clamp, stay, timeFor } from './stay'
+import type Lenis from 'lenis'
+import { clamp, SCENES, stay, timeFor } from './stay'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,11 +18,33 @@ export const scrollToId = (id: string) => {
   const el = document.getElementById(id)
   if (!el) return
   const film = document.documentElement.dataset.mode === 'film'
-  // Fire is a held scene: land once the flames have caught, not on the dark beat before it.
-  const into = film ? Number(el.dataset.land ?? 0) * (el.offsetHeight - el.querySelector<HTMLElement>('.hold')!.offsetHeight) : 0
-  const y = el.getBoundingClientRect().top + scrollY + into
-  if (lenis) lenis.scrollTo(y, { duration: 2.4, easing: (t) => 1 - Math.pow(1 - t, 4) })
-  else window.scrollTo({ top: y, behavior: film ? 'smooth' : 'auto' })
+  // Held scenes can name the moment to land on: the fire once it has caught, not the dark beat before it.
+  const hold = el.querySelector<HTMLElement>('.hold')
+  const into = film && hold ? Number(el.dataset.land ?? 0) * (el.offsetHeight - hold.offsetHeight) : 0
+  const anchor = el.querySelector<HTMLElement>('[data-anchor]') // below a picture, say, with room for the bar
+  const y = (anchor ? anchor.getBoundingClientRect().top - 110 : el.getBoundingClientRect().top) + scrollY + into
+  const arrive = () => el.focus({ preventScroll: true }) // keyboard and screen readers continue from here
+  if (!film) { window.scrollTo({ top: y }); arrive(); return }
+  if (Math.abs(y - scrollY) > innerHeight * 3) { cut(y, arrive); return }
+  if (lenis) lenis.scrollTo(y, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4), onComplete: arrive })
+  else { window.scrollTo({ top: y, behavior: 'smooth' }); arrive() }
+}
+
+let snap = false
+/** A long jump is a cut, not a ride: racing through every sunrise and sunset would strobe. */
+function cut(y: number, then: () => void) {
+  const veil = document.querySelector<HTMLElement>('.veil')!
+  gsap.killTweensOf(veil)
+  gsap.timeline()
+    .to(veil, { autoAlpha: 1, duration: 0.24, ease: 'power1.in' })
+    .add(() => {
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+      else window.scrollTo({ top: y, behavior: 'instant' })
+      ScrollTrigger.update()
+      snap = true
+      then()
+    })
+    .to(veil, { autoAlpha: 0, duration: 0.6, ease: 'power1.out' }, '+=0.08')
 }
 
 /**
@@ -30,23 +52,30 @@ export const scrollToId = (id: string) => {
  * Section travel is measured from the DOM, so scene lengths are set in CSS alone.
  */
 export function startClock(main: HTMLElement) {
-  const fine = matchMedia('(pointer: fine)').matches
-  if (fine) {
-    lenis = new Lenis({ autoRaf: false, lerp: 0.12 })
-    lenis.on('scroll', ScrollTrigger.update)
+  // Wheel smoothing is for mice only, so touch devices never download it.
+  let running = true
+  if (matchMedia('(pointer: fine)').matches) {
+    import('lenis').then(({ default: Smooth }) => {
+      if (!running) return
+      lenis = new Smooth({ autoRaf: false, lerp: 0.12 })
+      lenis.on('scroll', ScrollTrigger.update)
+    }).catch(() => {}) // without it the page simply scrolls as the browser does
   }
 
-  const [hero, water, fire] = ['afternoon', 'water', 'fire'].map((id) => document.getElementById(id)!)
-  let seg = { hero: [0, 1], toWater: [0, 1], water: [0, 1], toFire: [0, 1], fire: [0, 1] }
+  const els = SCENES.map((s) => document.getElementById(s.id)!)
+  const seg: Partial<Record<(typeof SCENES)[number]['held'] | NonNullable<(typeof SCENES)[number]['join']>, [number, number]>> = {}
   let target = 0
   let travel = -1
   const measure = () => {
-    const vh = hero.querySelector<HTMLElement>('.hold')!.offsetHeight
+    const vh = els[0].querySelector<HTMLElement>('.hold')!.offsetHeight
     stay.h = document.querySelector<HTMLElement>('.poster')!.offsetHeight
-    const top = (el: HTMLElement) => el.offsetTop + main.offsetTop
-    const held = (el: HTMLElement) => [top(el), top(el) + el.offsetHeight - vh]
-    const h = held(hero), w = held(water), f = held(fire)
-    seg = { hero: h, toWater: [h[1], w[0]], water: w, toFire: [w[1], f[0]], fire: f }
+    let end = 0
+    SCENES.forEach((s, i) => {
+      const top = els[i].offsetTop + main.offsetTop
+      if (s.join) seg[s.join] = [end, top]
+      end = top + els[i].offsetHeight - vh
+      seg[s.held] = [top, end]
+    })
   }
   const st = ScrollTrigger.create({
     trigger: main, start: 'top top', end: 'bottom bottom',
@@ -69,8 +98,13 @@ export function startClock(main: HTMLElement) {
     lenis?.raf(time * 1000)
     const dt = Math.min(dtMs / 1000, 0.1)
     const k = 1 - Math.exp(-dt * 10) // about 0.1 s behind the finger
-    travel = travel < 0 ? target : Math.abs(target - travel) < 0.3 ? target : travel + (target - travel) * k
-    stay.hero = p(seg.hero); stay.toWater = p(seg.toWater); stay.water = p(seg.water); stay.toFire = p(seg.toFire); stay.fire = p(seg.fire)
+    travel = travel < 0 || snap ? target : Math.abs(target - travel) < 0.3 ? target : travel + (target - travel) * k
+    snap = false
+    for (const s of SCENES) {
+      stay[s.held] = p(seg[s.held]!)
+      if (s.join) stay[s.join] = p(seg[s.join]!)
+    }
+    stay.late = stay.toNight * 0.35 + stay.night * 0.65
     stay.px += (tx - stay.px) * (1 - Math.exp(-dt * 4))
     stay.py += (ty - stay.py) * (1 - Math.exp(-dt * 4))
     stay.time = timeFor(stay)
@@ -80,6 +114,7 @@ export function startClock(main: HTMLElement) {
   gsap.ticker.add(tick)
 
   return () => {
+    running = false
     gsap.ticker.remove(tick)
     removeEventListener('pointermove', move)
     st.kill()

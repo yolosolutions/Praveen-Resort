@@ -16,7 +16,7 @@ async function texture(gl: THREE.WebGLRenderer, url: string, colour: boolean) {
 }
 
 const DIR = '/media/plates/'
-export async function loadPlate(gl: THREE.WebGLRenderer, name: 'property' | 'water' | 'hearth', tier: Tier): Promise<Plate> {
+export async function loadPlate(gl: THREE.WebGLRenderer, name: 'property' | 'arrival' | 'water' | 'hearth', tier: Tier): Promise<Plate> {
   const big = tier !== 'light'
   const [photo, mask] = await Promise.all([
     texture(gl, `${DIR}${name}-${big ? 2560 : 1440}.webp`, true),

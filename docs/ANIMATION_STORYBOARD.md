@@ -1,6 +1,8 @@
 # Animation Storyboard
 
 > **Stage 2 update (28 December 2026):** Concept B, One Light, is approved. The hero, pool and sunset-to-campfire scenes are built. Where the build differs from this document, [PROTOTYPE_STAGE_2.md](PROTOTYPE_STAGE_2.md) is correct.
+>
+> **Stage 3 update (28 December 2026):** the full page is built and approved. The scenes as built are in section 8, which replaces sections 4.2, 4.3 and 4.6 to 4.9 where they differ. Results and open items are in [STAGE_3_COMPLETION.md](STAGE_3_COMPLETION.md).
 
 **Written for:** Concept B, One Light (recommended, not yet approved)
 **Stage:** 1. Plan only.
@@ -391,3 +393,36 @@ All text exists as ordinary page content in the correct reading order, whether o
 | **Transitions** | Continuous camera travel, no cuts | Page folds and hard cuts |
 | **Total length** | About 12 screens | About 10 screens |
 | **Reduced motion** | Still frames of each opening | Notes shown beside photographs instead of behind them |
+
+---
+
+## 8. Stage 3: scenes as built
+
+### Joins
+
+| From → to | What happens | Shared element |
+|---|---|---|
+| Hero → Arrival | A soft shadow passes close to the lens, as from a car window. The arrival is behind it | Shadow |
+| Arrival → Pool | The camera drives in until light off the water fills the frame (the Stage 2 join, now starting from the arrival) | Glare |
+| Pool → Campfire | Unchanged: the water drains away to show the evening | Waterline |
+| Campfire → Security | The camera follows the embers up until only dark sky is left, then comes down to the hero's house, hours later | Sky |
+| Security → Gallery | One lamp grows until its light is the page | Lamp |
+| Gallery → Information | The entrance photograph lies across the edge between ivory and charcoal | Photograph |
+
+### Scenes
+
+| Scene | Desktop length | Phone length | Movement |
+|---|---|---|---|
+| Arrival | 2.7 screens | 2.4 | "Come in." sits in the sky. The camera tilts down to open ground, where "There's *room*." is waiting, followed by the parking facts |
+| Security | 4.0 | 3.6 | Four stretches of lamps come on as each topic is reached, and stay on. On phones, only the topic being reached shows its detail |
+| Gallery | Normal scrolling | Normal | Each picture is exposed once, from dark to correct. Selecting one enlarges it from where it lies |
+| Information | Normal | Normal | None |
+| Enquiry | Normal | Normal | A small sun moves along a line as the five needed details are filled in |
+
+### Long jumps
+
+A link to a place more than three screens away is a short cut to charcoal and back (about 0.9 seconds), not a ride through every scene. Racing through all the light changes would flicker.
+
+### Reduced motion
+
+Arrival and security are finished pictures with all their text. The gallery has no exposure effect, the lamps are all on, and links jump straight to their place. A third, tablet-shaped set of pictures was added.

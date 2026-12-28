@@ -2,6 +2,7 @@
 @import '@fontsource/instrument-serif/latin-400.css';
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 @import '@fontsource-variable/manrope/wght.css';
+@import './page.css' layer(components);
 
 @theme {
   --color-mango: #f5b82e;
@@ -14,6 +15,7 @@
   --color-bark: #76551a;
   --color-stone: #5e5b52;
   --color-ash: #b9b3a4;
+  --color-ember: #ffa27f; /* problems in the form, on charcoal only */
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-sans: 'Manrope Variable', 'Segoe UI', sans-serif;
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -23,12 +25,14 @@
 :root {
   --gutter: clamp(20px, 3.6vw, 64px);
   --hero-len: 230svh;
+  --arrival-len: 270svh;
   --water-len: 350svh;
   --fire-len: 400svh;
+  --night-len: 400svh;
   color-scheme: light;
 }
 @media (max-aspect-ratio: 1/1) {
-  :root { --hero-len: 200svh; --water-len: 290svh; --fire-len: 340svh; }
+  :root { --hero-len: 200svh; --arrival-len: 240svh; --water-len: 290svh; --fire-len: 340svh; --night-len: 360svh; }
 }
 
 @layer base {
@@ -60,7 +64,7 @@
   }
 
   /* Stage ------------------------------------------------------------- */
-  .poster, .stage, .arrival { position: fixed; inset: 0; pointer-events: none; }
+  .poster, .stage, .glare { position: fixed; inset: 0; pointer-events: none; }
   .poster, .stage { bottom: auto; height: 100lvh; }
   .poster { z-index: 0; }
   .poster img, .still img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
@@ -77,15 +81,15 @@
   html[data-mode='film'] .hold-under .under { position: sticky; top: 0; height: 100svh; display: grid; place-content: center; text-align: center; opacity: calc(1 - var(--dim, 0)); }
 
   /* Arrival: eyes adjusting to sunlight. CSS only, so it needs no script and blocks nothing. */
-  .arrival { z-index: 5; background: #fff8e6; mix-blend-mode: screen; animation: adjust 1.8s cubic-bezier(0.3, 0, 0.15, 1) both; }
+  .glare { z-index: 5; background: #fff8e6; mix-blend-mode: screen; animation: adjust 1.8s cubic-bezier(0.3, 0, 0.15, 1) both; }
   @keyframes adjust { from { opacity: 0.94; } to { opacity: 0; visibility: hidden; } }
   html[data-mode='film'] .arrive { padding: 0.5em; margin: -0.5em; mask: linear-gradient(100deg, #000 40%, transparent 62%) 0 0 / 260% 100% no-repeat; animation: reach 1.15s 0.12s cubic-bezier(0.3, 0, 0.2, 1) both; }
   @keyframes reach { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
-  html[data-arrived] .arrival { display: none; }
+  html[data-arrived] .glare { display: none; }
   html[data-arrived] .arrive { animation: none; mask: none; }
 
   /* Navigation -------------------------------------------------------- */
-  .nav { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: clamp(14px, 2vw, 26px) var(--gutter); color: var(--color-charcoal); transition: color 500ms linear; }
+  .nav { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: clamp(14px, 2vw, 26px) var(--gutter); color: var(--color-charcoal); transition: color 500ms linear, background-color 300ms linear; }
   html[data-tone='paper'] .nav { color: var(--color-white); }
   html[data-tone='glare'] .marker { color: var(--color-charcoal); }
   .nav-ask { min-height: 44px; padding: 0 20px; background: var(--color-charcoal); color: var(--color-white); transition: background 500ms linear, color 500ms linear, transform 120ms var(--ease-out-soft); }
@@ -109,7 +113,7 @@
 
   /* Hero -------------------------------------------------------------- */
   /* The words sit in the open sky, so the architecture is never covered. */
-  .hero-copy { position: absolute; z-index: 3; inset: clamp(76px, 10.5svh, 120px) var(--gutter) clamp(88px, 12svh, 128px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  .hero-copy { position: absolute; z-index: 3; inset: clamp(88px, 10.5svh, 120px) var(--gutter) clamp(88px, 12svh, 128px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
   .hero-side { pointer-events: auto; }
   .display-hero { color: var(--color-charcoal); transition: color 500ms linear; }
   html[data-tone='paper'] .display-hero { color: var(--color-white); }
@@ -144,28 +148,19 @@
   .closing p { font-size: 0.875rem; line-height: 1.5; color: var(--color-ash); max-width: 30em; }
 
   /* Time marker ------------------------------------------------------- */
-  .marker { position: fixed; z-index: 9; inset: auto auto 0 var(--gutter); width: min(46vw, 620px); display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 14px; padding-bottom: max(18px, env(safe-area-inset-bottom)); color: var(--color-white); font-size: 0.875rem; font-weight: 600; }
+  .marker { position: fixed; z-index: 9; inset: auto auto 0 var(--gutter); width: min(46vw, 620px); display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 14px; padding-bottom: max(18px, env(safe-area-inset-bottom)); color: var(--color-white); font-size: 0.875rem; font-weight: 600; transition: opacity 300ms, visibility 300ms; }
   .marker-clock, .marker a { text-shadow: 0 0 10px rgb(16 19 15 / 0.45); }
   html[data-tone='glare'] :is(.marker-clock, .marker a) { text-shadow: none; }
-  .marker-clock { font-variant-numeric: tabular-nums; }
+  .marker-clock { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .marker-line { position: relative; height: 40px; container-type: inline-size; }
   .marker-line::before { content: ''; position: absolute; inset: 11px 0 auto; height: 1.5px; background: currentColor; opacity: 0.45; }
   .marker-sun { position: absolute; z-index: 1; left: -5px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--color-mango); box-shadow: 0 0 14px 3px rgb(245 184 46 / 0.55); }
   .marker a { position: absolute; top: 0; padding-top: 19px; min-width: 44px; height: 44px; line-height: 1.3; opacity: 0.88; transition: opacity 200ms; }
   .marker a:hover, .marker a[aria-current] { opacity: 1; }
 
-  /* Enquiry ----------------------------------------------------------- */
-  .enquire { margin: auto; width: min(560px, calc(100vw - 40px)); border-radius: 16px; background: var(--color-mango); color: var(--color-charcoal); opacity: 0; transform: translateY(14px); transition: opacity 220ms, transform 220ms, overlay 220ms allow-discrete, display 220ms allow-discrete; }
-  .enquire[open] { opacity: 1; transform: none; transition-duration: 350ms; transition-timing-function: var(--ease-out-soft); }
-  @starting-style { .enquire[open] { opacity: 0; transform: translateY(14px); } }
-  .enquire::backdrop { background: rgb(16 19 15 / 0.62); }
-  .enquire-body { padding: clamp(28px, 5vw, 48px); display: grid; gap: 18px; justify-items: start; }
-  .enquire h2 { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
-  .enquire .btn { margin-top: 10px; }
-
   /* Portrait ---------------------------------------------------------- */
   @media (max-aspect-ratio: 1/1) {
-    .hero-copy { top: 84px; bottom: 84px; }
+    .hero-copy { top: clamp(84px, 13vw, 130px); bottom: 84px; }
     .hero-side { display: contents; }
     .hero-side .lead { margin: 16px 0 auto; color: inherit; text-shadow: none; }
     .hero-copy { color: var(--color-charcoal); transition: color 500ms linear; }
@@ -177,17 +172,19 @@
     .display-fire { font-size: clamp(3.2rem, 15.5vw, 8.5rem); }
     .fire-words { top: 88px; justify-content: flex-start; }
     .scroll-cue { display: none; }
-    .marker { width: auto; right: calc(var(--gutter) + 24px); grid-template-columns: 62px 1fr; }
+    .marker { width: auto; right: calc(var(--gutter) + 24px); grid-template-columns: 68px 1fr; gap: 12px; }
     .sun-ring::before { width: 116px; height: 116px; margin: -58px; }
     .sun-hint { top: 66px; }
   }
   @media (max-width: 380px) { .fire-words, .closing { gap: 14px; } .fire-copy { gap: 12px; } }
   @media (max-width: 400px) { .actions { gap: 16px; } .actions .btn-light { padding: 0 20px; } }
+  /* Tablets held upright: two lines, both in front of the shaded porch */
+  @media (min-width: 600px) and (max-aspect-ratio: 1/1) { .display-water { font-size: min(13vw, 9rem); } .display-water [data-run] { display: inline-block; } }
   /* Short landscape phones */
   @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
     .display-hero { font-size: 15svh; } .display-water { font-size: 7vw; } .display-fire { font-size: 15svh; }
     .hero-copy { top: 54px; bottom: 62px; } .closing { grid-auto-flow: column; align-items: center; } .closing p { max-width: 17em; font-size: 0.8125rem; } .hero-side .lead { position: absolute; clip-path: inset(50%); } .fire-copy { gap: 10px; } .fire-words { inset-block: 60px 62px; }
-    .sun-hint { display: none; } .sun-ring::before { width: 92px; height: 92px; margin: -46px; }
+    .nav { padding-block: 6px; } .wordmark { font-size: 1.375rem; padding-block: 11px; } .sun-hint { display: none; } .sun-ring::before { width: 92px; height: 92px; margin: -46px; }
   }
 
   /* Still version: the same page, complete, without motion or 3D ------- */
@@ -201,7 +198,7 @@
     & .scene-fire .hold { min-height: 180svh; }
     & .fire-words { top: calc(80svh + clamp(80px, 12svh, 130px)); }
     & .under { position: relative; place-self: center; padding: var(--gutter); text-align: center; }
-    & .nav { position: absolute; }
+    & .nav { position: fixed; }
   }
   .hours { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(25 26 23 / 0.72); color: var(--color-white); }
   html[data-mode='still'] .actions + .hours { margin-top: 4px; }

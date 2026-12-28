@@ -1,9 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { moments } from '../content/stay'
 import { onFrame, scrollToId } from '../motion/clock'
-import { clockLabel, stay, T } from '../motion/stay'
+import { clamp, clockLabel, lerp, SCENES, stay } from '../motion/stay'
 
-const AT = [0, T.waterStart + 0.04, 0.79]
+const AT = [0, 0.17, 0.42, 0.67, 0.88]
+
+/** Where the sun sits on the line: even steps between the moments, whatever the clock says. */
+const STEPS: [number, number][] = [[0, 0], [0.2, AT[1]], [0.4, AT[2]], [0.79, AT[3]], [1, 0.83]]
+const along = (t: number, late: number) => {
+  let x = 0
+  for (let i = 1; i < STEPS.length; i++) if (t >= STEPS[i - 1][0]) x = lerp(STEPS[i - 1][1], STEPS[i][1], clamp((t - STEPS[i - 1][0]) / (STEPS[i][0] - STEPS[i - 1][0])))
+  return x + late * 0.17
+}
 
 /** Where you are in the stay. Does the job of section numbers, but means something. */
 export function TimeMarker() {
@@ -12,10 +20,11 @@ export function TimeMarker() {
   useEffect(() => {
     let last = '', active = -1
     return onFrame(() => {
-      sun.current!.style.transform = `translate3d(${stay.time * 100}cqw,0,0)`
-      const label = clockLabel(stay.time)
+      sun.current!.style.transform = `translate3d(${along(stay.time, stay.late) * 100}cqw,0,0)`
+      const label = clockLabel(stay.time, stay.late)
       if (label !== last) clock.current!.textContent = last = label
-      const now = stay.toFire > 0.5 ? 2 : stay.toWater > 0.5 ? 1 : 0
+      let now = 0
+      SCENES.forEach((s, i) => { if (s.join && stay[s.join] > 0.5) now = i })
       if (now !== active) {
         links.current.forEach((a, i) => (i === now ? a?.setAttribute('aria-current', 'step') : a?.removeAttribute('aria-current')))
         active = now
