@@ -57,6 +57,7 @@ export function SunHandle() {
       const gone = stay.hold === null ? smooth(0.35, 0.7, stay.hero) : 0
       el.style.opacity = String(1 - gone)
       el.style.pointerEvents = gone > 0.6 ? 'none' : ''
+      el.style.visibility = gone === 1 && document.activeElement !== range ? 'hidden' : '' // out of sight, out of the Tab order
       const said = `${clockLabel(stay.time)}, ${lightName(stay.time)}`
       if (said !== shown) { range.setAttribute('aria-valuetext', (shown = said)); if (document.activeElement !== range) range.value = String(Math.round(stay.time * 100)) }
     })

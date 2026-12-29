@@ -21,9 +21,9 @@ function Shell({ id, label, hint, problem, className = '', children }: Omit<Fiel
   )
 }
 
-function Field({ label, hint, problem, className, ...input }: FieldProps & Omit<ComponentProps<'input'>, 'name'>) {
+function Field({ name, label, hint, problem, className, ...input }: FieldProps & Omit<ComponentProps<'input'>, 'name'>) {
   const id = useId()
-  return <Shell {...{ id, label, hint, problem, className }}><input {...wiring(id, hint, problem)} {...input} /></Shell>
+  return <Shell {...{ id, label, hint, problem, className }}><input data-field={name} {...wiring(id, hint, problem)} {...input} /></Shell>
 }
 
 const phone = visiting.find((f) => f.link === 'tel')?.value
@@ -60,7 +60,7 @@ export function EnquiryForm() {
     const wrong = Object.keys(check(values, today))
     if (wrong.length) {
       setOutcome(null)
-      form.current?.querySelector<HTMLElement>(`[name="${wrong[0]}"]`)?.focus()
+      form.current?.querySelector<HTMLElement>(`[data-field="${wrong[0]}"]`)?.focus()
       return
     }
     setBusy(true)
@@ -71,10 +71,12 @@ export function EnquiryForm() {
     requestAnimationFrame(() => result.current?.focus())
   }
 
-  // method="dialog" outside a dialog does nothing. Without it, pressing Send before the script has loaded would
-  // make the browser put the guest's name and number in the web address.
+  // Pressing Send before the script has loaded, or without it, must never put guest details in the web address.
+  // Guards: method="dialog" outside a dialog does nothing; index.html forbids forms from submitting at all; and the
+  // fields use data-field, not name, so even a browser that ignores both has nothing to send. Do not add names here.
+  // autoComplete="off" stops the browser saving the message and dates. Name, phone and email still offer autofill.
   return (
-    <form ref={form} className="enquiry-form" method="dialog" noValidate onSubmit={send} aria-describedby={connected ? undefined : 'form-status'}>
+    <form ref={form} className="enquiry-form" method="dialog" autoComplete="off" noValidate onSubmit={send} aria-describedby={connected ? undefined : 'form-status'}>
       <div className="form-sun" aria-hidden="true"><span style={{ left: `${readiness(values, today) * 100}%` }} /></div>
       {!connected && <p id="form-status" className="form-status">This form is not connected yet. You can fill it in, but nothing will be sent.</p>}
       <div className="fields">
@@ -85,7 +87,7 @@ export function EnquiryForm() {
         <Field label="Leaving" type="date" min={values.arrive ? dayAfter(values.arrive) : today || undefined} {...bind('leave')} />
         <Field label="Guests" type="number" inputMode="numeric" min={1} step={1} {...bind('guests')} />
         <Shell id={messageId} label="Anything we should know (optional)" className="wide">
-          <textarea id={messageId} rows={3} name="message" value={values.message} onChange={bind('message').onChange} />
+          <textarea id={messageId} rows={3} data-field="message" value={values.message} onChange={bind('message').onChange} />
         </Shell>
       </div>
       <div className="form-end">

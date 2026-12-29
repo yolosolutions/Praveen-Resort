@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { hero } from '../content/stay'
-import { scrollToId } from '../motion/clock'
 import { useScene } from '../motion/useScene'
-import { Button } from '../ui/Button'
+import { ButtonLink } from '../ui/Button'
 import { Still } from '../ui/Still'
 import { SunHandle } from '../ui/SunHandle'
 
@@ -35,8 +34,8 @@ export function Hero({ film }: { film: boolean }) {
           <div className="hero-side">
             <p className="lead lit">{hero.lead}</p>
             <div className="actions">
-              <Button onClick={() => scrollToId('enquiry')}>{hero.enquire}</Button>
-              <Button kind="quiet" onClick={() => scrollToId('fire')}>{hero.evening}</Button>
+              <ButtonLink to="enquiry">{hero.enquire}</ButtonLink>
+              <ButtonLink kind="quiet" to="fire">{hero.evening}</ButtonLink>
             </div>
             <fieldset className="hours still-only">
               <legend className="sr-only">Time of day</legend>

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { campfire, closing, hero } from '../content/stay'
-import { onFrame, scrollToId } from '../motion/clock'
+import { onFrame } from '../motion/clock'
 import { smooth, stay } from '../motion/stay'
 import { useScene } from '../motion/useScene'
-import { Button } from '../ui/Button'
+import { ButtonLink } from '../ui/Button'
 import { Still } from '../ui/Still'
 
 export function Campfire({ film }: { film: boolean }) {
@@ -40,7 +40,7 @@ export function Campfire({ film }: { film: boolean }) {
           <p className="lead fire-lead">{campfire.lead}</p>
         </div>
         <div className="closing">
-          <Button onClick={() => scrollToId('enquiry')}>{hero.enquire}</Button>
+          <ButtonLink to="enquiry">{hero.enquire}</ButtonLink>
           <p>{closing.note}</p>
         </div>
         </div>

@@ -4,6 +4,12 @@
 .note { font-size: 0.9375rem; line-height: 1.55; max-width: 34em; }
 .pending { text-decoration: underline dashed 1px; text-underline-offset: 0.36em; text-decoration-color: currentColor; }
 [tabindex='-1']:focus { outline: none; }
+/* Light and dark together, so the ring shows on any photograph or panel. */
+:is(.btn, .round):focus-visible { outline: 3px solid var(--color-white); outline-offset: 2px; box-shadow: 0 0 0 7px var(--color-charcoal); }
+a.btn { display: inline-flex; align-items: center; }
+/* Tabbing backwards must not park a control under the bar. */
+main :is(a, button, input, textarea) { scroll-margin-block: 110px 24px; }
+html:has(.enquiry-form:focus-within) { scroll-padding-block: 110px 24px; } /* date fields scroll to their inner parts, which ignore the margin */
 
 /* Facts ------------------------------------------------------------- */
 .facts > div { display: grid; grid-template-columns: minmax(7.5em, 0.8fr) 2fr; gap: 4px 24px; padding-block: 16px; border-top: 1px solid rgb(185 179 164 / 0.28); }
@@ -110,7 +116,7 @@ html[data-mode='film'] .lamps li:not([data-lit])::before { background: var(--col
 .field input, .field textarea { width: 100%; min-width: 0; min-height: 52px; padding: 12px 16px; font: inherit; font-size: 1.0625rem; color: var(--color-white); caret-color: var(--color-mango); color-scheme: dark; background: #24251f; border: 1.5px solid #8b8678; border-radius: 12px; appearance: none; transition: border-color 200ms, background 200ms; }
 .field textarea { resize: vertical; line-height: 1.5; }
 .field :is(input, textarea):hover { border-color: var(--color-ash); }
-.field :is(input, textarea):focus { outline: 2px solid var(--color-mango); outline-offset: 2px; border-color: var(--color-mango); background: #2b2c25; }
+.field :is(input, textarea):focus-within { outline: 2px solid var(--color-mango); outline-offset: 2px; border-color: var(--color-mango); background: #2b2c25; }
 .field-hint { font-size: 0.875rem; line-height: 1.45; color: var(--color-ash); }
 .field-problem { font-size: 0.875rem; line-height: 1.45; font-weight: 600; color: var(--color-ember); }
 .field[data-problem] :is(input, textarea) { border-color: var(--color-ember); }
@@ -126,7 +132,6 @@ html[data-mode='film'] .lamps li:not([data-lit])::before { background: var(--col
 
 /* Bar and menu ------------------------------------------------------ */
 .nav nav { display: flex; align-items: center; gap: 30px; }
-.nav-ask { display: inline-flex; align-items: center; }
 .menu-open { display: none; width: 44px; height: 44px; place-items: center; margin-right: -10px; }
 html[data-tone='page-light'] .nav { background: var(--color-ivory); padding-block: 10px; }
 html[data-tone='page-dark'] .nav { background: var(--color-charcoal); color: var(--color-white); padding-block: 10px; }
@@ -195,6 +200,11 @@ html[data-tone^='page'] .marker { opacity: 0; visibility: hidden; }
 }
 
 /* Still version ----------------------------------------------------- */
+/* Here words scroll past the bar, so it turns solid as soon as the page moves (at once in browsers without scroll timelines). */
+@keyframes bar-clear { from { background-color: transparent; padding-block: clamp(14px, 2vw, 26px); } }
+html[data-mode='still'] .nav { background: var(--color-ivory); padding-block: 10px; }
+html[data-mode='still']:is([data-tone='paper'], [data-tone='page-dark']) .nav { background: var(--color-charcoal); }
+@supports (animation-timeline: scroll()) { html[data-mode='still'] .nav { animation: bar-clear linear both; animation-timeline: scroll(root); animation-range: 0 32px; } }
 html[data-mode='still'] {
   & .scene-arrival .hold, & .scene-night .hold { min-height: 100svh; }
   & .night-words { position: relative; inset: auto; padding: clamp(84px, 11.5svh, 124px) var(--gutter) clamp(40px, 7svh, 70px); }

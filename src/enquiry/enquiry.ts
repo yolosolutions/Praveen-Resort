@@ -31,8 +31,8 @@ export const blank: Enquiry = { name: '', phone: '', email: '', arrive: '', leav
 /** Whatever was typed before the page's script was ready. Kept in memory only, so the form can pick it up. */
 export const early: Partial<Enquiry> = {}
 export function rememberEarlyAnswers(root: HTMLElement) {
-  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.enquiry-form [name]').forEach((f) => {
-    if (f.value) early[f.name as keyof Enquiry] = f.value
+  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.enquiry-form [data-field]').forEach((f) => {
+    if (f.value) early[f.dataset.field as keyof Enquiry] = f.value
   })
 }
 

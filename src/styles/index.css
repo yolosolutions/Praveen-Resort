@@ -137,7 +137,7 @@
   .sun-ring[data-held] { cursor: grabbing; }
   .sun-ring[data-held]::before { transform: scale(0.9); }
   .sun-ring input { position: absolute; width: 148px; height: 44px; margin: -22px -74px; opacity: 0; pointer-events: none; }
-  .sun-ring:has(input:focus-visible)::before { border: 3px solid var(--color-charcoal); }
+  .sun-ring:has(input:focus-visible)::before { border: 3px solid var(--color-charcoal); box-shadow: 0 0 0 3px var(--color-white); }
   .sun-hint { position: absolute; top: 84px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 0.875rem; font-weight: 700; color: var(--color-charcoal); animation: hint 700ms 1.6s both; transition: opacity 300ms; user-select: none; }
   html[data-tone='paper'] .sun-hint { color: var(--color-white); }
   .sun-ring[data-known] .sun-hint { opacity: 0; animation: none; }
